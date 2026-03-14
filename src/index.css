@@ -1,0 +1,373 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Ultra-Professional Fintech Theme */
+    --background: 0 0% 99%; /* Almost white for premium feel */
+    --foreground: 215 25% 15%; /* Deep sophisticated blue-grey */
+
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 358 98% 49%; /* Updated to red #F50308 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 25% 97%; /* Ultra-light grey */
+    --secondary-foreground: 215 25% 15%;
+
+    --muted: 215 25% 97%;
+    --muted-foreground: 215 10% 55%; /* Refined muted text */
+
+    --accent: 215 25% 97%;
+    --accent-foreground: 215 25% 15%;
+
+    --destructive: 0 100% 67%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 92%; /* Ultra-subtle borders */
+    --input: 215 25% 97%;
+    --ring: 358 98% 49%;
+
+    --success: 142 86% 28%; /* Deep professional green */
+    --warning: 38 100% 50%;
+
+    --sidebar-bg: 215 30% 8%; /* Ultra-dark sophisticated sidebar */
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-muted: 215 30% 12%;
+    --sidebar-accent: 358 98% 49%;
+
+    --radius: 8px; /* Slightly larger for premium feel */
+
+    /* Premium gradients */
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(358 98% 49%),
+      hsl(358 98% 58%)
+    );
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(215 25% 98%));
+    --gradient-sidebar: linear-gradient(
+      180deg,
+      hsl(215 30% 8%),
+      hsl(215 30% 6%)
+    );
+
+    /* Professional shadows */
+    --shadow-card: 0 1px 3px 0 hsl(215 25% 15% / 0.06),
+      0 1px 2px -1px hsl(215 25% 15% / 0.06);
+    --shadow-card-hover: 0 4px 6px -1px hsl(215 25% 15% / 0.08),
+      0 2px 4px -2px hsl(215 25% 15% / 0.06);
+    --shadow-premium: 0 10px 25px -5px hsl(215 25% 15% / 0.08),
+      0 8px 10px -6px hsl(215 25% 15% / 0.08);
+
+    /* Animations for fade-in effects */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 215 30% 8%;
+    --foreground: 0 0% 96%;
+    --card: 215 30% 10%;
+    --card-foreground: 0 0% 96%;
+    --primary: 358 98% 58%;
+    --muted: 215 30% 12%;
+    --border: 215 30% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Fluid base size: slightly smaller on narrower desktops, capped for readability */
+    font-size: clamp(14.5px, 0.85vw + 4px, 16px);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .card-premium {
+    @apply bg-white border border-border rounded-lg;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .card-premium:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-premium {
+    box-shadow: var(--shadow-premium);
+  }
+
+  /* Desktop-first responsive design system */
+  .desktop-container {
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  @media (max-width: 1023px) {
+    .desktop-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .desktop-container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+
+  /* Responsive spacing system - desktop first */
+  .desktop-spacing {
+    padding: 2rem;
+  }
+
+  @media (max-width: 1023px) {
+    .desktop-spacing {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .desktop-spacing {
+      padding: 1rem;
+    }
+  }
+
+  /* Card spacing - desktop optimized */
+  .card-spacing {
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .card-spacing {
+      padding: 2rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .card-spacing {
+      padding: 1rem;
+    }
+  }
+
+  /* Touch-friendly elements for mobile */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    .touch-target {
+      min-height: 40px;
+      min-width: 40px;
+    }
+  }
+
+  /* Responsive typography - desktop optimized */
+  .text-desktop-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  @media (max-width: 767px) {
+    .text-desktop-sm {
+      font-size: 0.8rem;
+      line-height: 1.2rem;
+    }
+  }
+
+  .text-desktop-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  @media (max-width: 767px) {
+    .text-desktop-base {
+      font-size: 0.9rem;
+      line-height: 1.35rem;
+    }
+  }
+
+  .text-desktop-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .text-desktop-lg {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+  }
+
+  .text-desktop-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .text-desktop-xl {
+      font-size: 1.125rem;
+      line-height: 1.625rem;
+    }
+  }
+
+  .text-desktop-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  @media (max-width: 767px) {
+    .text-desktop-2xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  .text-desktop-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  @media (max-width: 767px) {
+    .text-desktop-3xl {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+  }
+
+  /* Responsive grid system */
+  .grid-desktop {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    .grid-desktop {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .grid-desktop {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  /* Responsive tables */
+  .table-desktop {
+    display: table;
+    width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    .table-desktop {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* Mobile-specific layouts */
+  .mobile-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-stack {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+  }
+
+  /* Desktop button sizing */
+  .btn-desktop {
+    height: 2.5rem;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 767px) {
+    .btn-desktop {
+      height: 2.75rem;
+      padding: 0 1.25rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Animation classes */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* iOS input zoom prevention - global safety net */
+@media screen and (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
